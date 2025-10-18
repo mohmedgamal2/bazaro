@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BAZARO - السوق الإلكتروني</title>
+  <meta name="description" content="نسخة مبسطة من واجهة BAZARO تعمل مباشرة بدون بناء - مناسبة للبلوجر" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --brand-blue: #0ea5e9;
+      --brand-orange: #fb923c;
+    }
+    html,body,#app{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:#f8fafc}
+    /* small visual tweaks */
+    .glass { background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(250,250,250,0.85)); backdrop-filter: blur(6px); }
+    /* product placeholder rounded image */
+    .img-placeholder{background:linear-gradient(90deg,#f1f5f9,#e2e8f0); height:11rem; border-radius:0.75rem; display:flex; align-items:center; justify-content:center; color:#94a3b8; font-weight:600}
+    /* utility for gradient button */
+    .btn-gradient{background:linear-gradient(90deg,var(--brand-blue),var(--brand-orange)); color:white}
+  </style>
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full p-1" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BAZARO logo">
+              <circle cx="32" cy="32" r="30" fill="url(#g)" stroke="white" stroke-width="1.5"/>
+              <path d="M18 44h4l6-18 6 18h4l8-28H26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#0ea5e9"/>
+                  <stop offset="1" stop-color="#fb923c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold">BAZARO</h1>
+            <p class="text-xs text-gray-500">السوق الإلكتروني لبيع وشراء المنتجات</p>
+          </div>
+        </div>
+
+        <nav class="flex items-center gap-3">
+          <button class="px-4 py-2 rounded-lg btn-gradient text-white font-medium">أضف إعلانك</button>
+          <div class="hidden md:flex gap-2">
+            <a href="#" class="text-sm text-gray-700">تسجيل</a>
+            <a href="#" class="text-sm text-gray-700">دخول</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="max-w-6xl mx-auto px-4 py-10 flex-1 w-full">
+      <section class="grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <h2 class="text-3xl font-extrabold">مرحبًا في BAZARO</h2>
+          <p class="mt-3 text-gray-600">ابحث، قارن، واتصل بالبائعين بسهولة. منصة آمنة وسهلة الاستخدام لكل فئات الإعلانات.</p>
+          <div class="mt-6 flex gap-3">
+            <button class="px-5 py-3 rounded-lg bg-[var(--brand-blue)] text-white font-medium">تصفح الإعلانات</button>
+            <button class="px-5 py-3 rounded-lg border">كيفية النشر</button>
+          </div>
+        </div>
+
+        <div class="p-6 glass rounded-2xl shadow-sm">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="category-card p-4 bg-white rounded-2xl shadow-sm flex items-center gap-3">
+              <div class="text-3xl">🚗</div>
+              <div>
+                <h3 class="font-semibold">سيارات</h3>
+                <p class="text-xs text-gray-500">افضل العروض والتصنيفات</p>
+              </div>
+            </div>
+
+            <div class="category-card p-4 bg-white rounded-2xl shadow-sm flex items-center gap-3">
+              <div class="text-3xl">🏠</div>
+              <div>
+                <h3 class="font-semibold">عقارات</h3>
+                <p class="text-xs text-gray-500">افضل العروض والتصنيفات</p>
+              </div>
+            </div>
+
+            <div class="category-card p-4 bg-white rounded-2xl shadow-sm flex items-center gap-3">
+              <div class="text-3xl">📱</div>
+              <div>
+                <h3 class="font-semibold">إلكترونيات</h3>
+                <p class="text-xs text-gray-500">افضل العروض والتصنيفات</p>
+              </div>
+            </div>
+
+            <div class="category-card p-4 bg-white rounded-2xl shadow-sm flex items-center gap-3">
+              <div class="text-3xl">💼</div>
+              <div>
+                <h3 class="font-semibold">وظائف</h3>
+                <p class="text-xs text-gray-500">افضل العروض والتصنيفات</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <h3 class="text-xl font-semibold">الإعلانات المميزة</h3>
+        <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- product cards -->
+          <article class="product-card bg-white rounded-xl p-4 shadow-sm transform transition-all">
+            <div class="img-placeholder">صورة المنتج</div>
+            <h4 class="mt-3 font-semibold">منتج مميز #1</h4>
+            <p class="text-sm text-gray-500">موقع - السعر - معلومات سريعة</p>
+          </article>
+
+          <article class="product-card bg-white rounded-xl p-4 shadow-sm transform transition-all">
+            <div class="img-placeholder">صورة المنتج</div>
+            <h4 class="mt-3 font-semibold">منتج مميز #2</h4>
+            <p class="text-sm text-gray-500">موقع - السعر - معلومات سريعة</p>
+          </article>
+
+          <article class="product-card bg-white rounded-xl p-4 shadow-sm transform transition-all">
+            <div class="img-placeholder">صورة المنتج</div>
+            <h4 class="mt-3 font-semibold">منتج مميز #3</h4>
+            <p class="text-sm text-gray-500">موقع - السعر - معلومات سريعة</p>
+          </article>
+
+          <article class="product-card bg-white rounded-xl p-4 shadow-sm transform transition-all">
+            <div class="img-placeholder">صورة المنتج</div>
+            <h4 class="mt-3 font-semibold">منتج مميز #4</h4>
+            <p class="text-sm text-gray-500">موقع - السعر - معلومات سريعة</p>
+          </article>
+
+          <article class="product-card bg-white rounded-xl p-4 shadow-sm transform transition-all">
+            <div class="img-placeholder">صورة المنتج</div>
+            <h4 class="mt-3 font-semibold">منتج مميز #5</h4>
+            <p class="text-sm text-gray-500">موقع - السعر - معلومات سريعة</p>
+          </article>
+
+          <article class="product-card bg-white rounded-xl p-4 shadow-sm transform transition-all">
+            <div class="img-placeholder">صورة المنتج</div>
+            <h4 class="mt-3 font-semibold">منتج مميز #6</h4>
+            <p class="text-sm text-gray-500">موقع - السعر - معلومات سريعة</p>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white mt-12">
+      <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-gray-600">© <span id="year"></span> BAZARO - جميع الحقوق محفوظة</div>
+    </footer>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // GSAP entrance animations
+    gsap.from("header", { y: -20, opacity: 0, duration: 0.6, ease: "power2.out" });
+    gsap.from(".category-card", { y: 12, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" });
+    gsap.from(".product-card", { y: 18, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" });
+
+    // hover interactions
+    document.querySelectorAll(".category-card").forEach(el=>{
+      el.addEventListener("mouseenter", ()=> gsap.to(el, { scale: 1.03, boxShadow: "0 10px 25px rgba(15,23,42,0.08)", duration: 0.25 }));
+      el.addEventListener("mouseleave", ()=> gsap.to(el, { scale: 1, boxShadow: "0 4px 10px rgba(2,6,23,0.04)", duration: 0.25 }));
+    });
+
+    document.querySelectorAll(".product-card").forEach(el=>{
+      el.addEventListener("mouseenter", ()=> gsap.to(el, { y: -6, boxShadow: "0 18px 40px rgba(2,6,23,0.08)", duration: 0.25 }));
+      el.addEventListener("mouseleave", ()=> gsap.to(el, { y: 0, boxShadow: "0 6px 18px rgba(2,6,23,0.06)", duration: 0.3 }));
+    });
+
+    // make buttons ripple-like on click (simple)
+    document.querySelectorAll("button").forEach(btn=>{
+      btn.addEventListener("click", (e)=>{
+        gsap.fromTo(btn, { scale: 0.98 }, { scale: 1, duration: 0.15 });
+      });
+    });
+  </script>
+</body>
+</html>
